@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace AskHinton;
+namespace Cortova;
 
-// Official AskHinton CRM PHP SDK.
+// Official Cortova CRM PHP SDK.
 //
-//   composer require askhinton/sdk
+//   composer require cortova/sdk
 //
-//   $ah = new \AskHinton\Client(['apiKey' => getenv('ASKHINTON_KEY')]);
-//   foreach ($ah->companies()->iter() as $c) { echo $c['name'], "\n"; }
+//   $ctv = new \Cortova\Client(['apiKey' => getenv('CORTOVA_KEY')]);
+//   foreach ($ctv->companies()->iter() as $c) { echo $c['name'], "\n"; }
 //
 // Curl-based, no external HTTP deps. Cursor pagination is handled by iter() on every list resource.
 
-final class AskHintonError extends \Exception {
+final class CortovaError extends \Exception {
     public int $status;
     public mixed $body;
     public function __construct(int $status, mixed $body, string $message) {
@@ -28,7 +28,7 @@ final class Client {
 
     public function __construct(array $opts) {
         $this->apiKey = $opts['apiKey'] ?? throw new \InvalidArgumentException('apiKey is required.');
-        $this->baseUrl = rtrim($opts['baseUrl'] ?? 'https://app.askhinton.com/api/v1', '/');
+        $this->baseUrl = rtrim($opts['baseUrl'] ?? 'https://app.cortova.ai/api/v1', '/');
     }
 
     public function companies(): CompaniesResource     { return new CompaniesResource($this); }
@@ -46,7 +46,7 @@ final class Client {
         $headers = [
             'Authorization: Bearer ' . $this->apiKey,
             'Accept: application/json',
-            'User-Agent: askhinton-php/0.1.0',
+            'User-Agent: cortova-php/0.1.0',
         ];
         $opts = [
             CURLOPT_CUSTOMREQUEST  => $method,
@@ -63,9 +63,9 @@ final class Client {
         $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         $err = curl_error($ch);
         curl_close($ch);
-        if ($resp === false) throw new AskHintonError(0, null, "curl error: $err");
+        if ($resp === false) throw new CortovaError(0, null, "curl error: $err");
         $parsed = $resp === '' ? null : json_decode($resp, true);
-        if ($status >= 400) throw new AskHintonError($status, $parsed, "AskHinton API $status $method $path");
+        if ($status >= 400) throw new CortovaError($status, $parsed, "Cortova API $status $method $path");
         return $parsed;
     }
 

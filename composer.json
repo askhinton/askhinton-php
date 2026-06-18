@@ -1,17 +1,17 @@
 {
-    "name": "askhinton/sdk",
-    "description": "Official PHP SDK for the AskHinton CRM API.",
+    "name": "cortova/sdk",
+    "description": "Official PHP SDK for the Cortova CRM API.",
     "type": "library",
     "license": "Apache-2.0",
-    "keywords": ["askhinton", "crm", "sdk", "api"],
-    "homepage": "https://app.askhinton.com",
+    "keywords": ["cortova", "crm", "sdk", "api"],
+    "homepage": "https://app.cortova.ai",
     "require": {
         "php": ">=8.1",
         "ext-curl": "*",
         "ext-json": "*"
     },
     "autoload": {
-        "psr-4": { "AskHinton\\": "src/" }
+        "psr-4": { "Cortova\\": "src/" }
     },
     "minimum-stability": "stable"
 }
